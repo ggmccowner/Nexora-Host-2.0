@@ -21,7 +21,6 @@
   <button class="active" data-page="overview"><span class="ico">◫</span> Overview</button>
   <button data-page="minecraft"><span class="ico">▦</span> Game servers</button>
   <button data-page="cloud"><span class="ico">▣</span> Cloud VPS</button>
-  <button data-page="billing"><span class="ico">◈</span> Billing</button>
   <button data-page="account"><span class="ico">⚙</span> Account</button>
  </nav>
  <div class="sidefoot">Nexora Host 2.0<br><span>Control panel preview</span></div>
@@ -32,7 +31,7 @@
   <div class="grid">
    <div class="stat"><small>Game servers</small><strong id="gameCount">1</strong><span>Demo resource</span></div>
    <div class="stat"><small>Cloud instances</small><strong id="vpsCount">1</strong><span>Demo resource</span></div>
-   <div class="stat"><small>Account status</small><strong>Preview</strong><span>Backend not connected</span></div>
+   <div class="stat"><small>Account role</small><strong>Owner</strong><span>Private workspace</span></div>
    <div class="stat"><small>Platform</small><strong>2.0</strong><span>Nexora Host</span></div>
   </div>
   <div class="sectionhead"><h2>Your resources</h2><button class="btn" id="newResource">＋ Add resource</button></div>
@@ -44,14 +43,13 @@
  </section>
  <section id="minecraftPage" class="hidden"><div class="sectionhead"><h2>Minecraft hosting</h2><button class="btn" id="newGame">＋ Create game server</button></div><div class="panel"><div class="empty">No live game-server connection yet.<br>Connect a server panel and node API to provision and manage Minecraft instances.</div></div></section>
  <section id="cloudPage" class="hidden"><div class="sectionhead"><h2>Cloud VPS</h2><button class="btn" id="newVps">＋ Create VPS</button></div><div class="panel"><div class="empty">No virtualization provider connected.<br>A hypervisor or cloud provider API is required before VPS instances can be created.</div></div></section>
- <section id="billingPage" class="hidden"><div class="sectionhead"><h2>Billing</h2></div><div class="panel"><div class="empty">Billing is not connected yet. No payments or invoices are being processed.</div></div></section>
- <section id="accountPage" class="hidden"><div class="sectionhead"><h2>Account settings</h2></div><div class="panel"><p>Authentication, profile settings, roles and security will be added with the backend.</p></div></section>
+ <section id="accountPage" class="hidden"><div class="sectionhead"><h2>Account settings</h2></div><div class="panel"><p><strong>Signed-in profile:</strong> Owner</p><p>This is a private hosting control panel for you and friends you invite. No public customer plans, premium tiers, sales or billing.</p><div class="notice">Owner permissions: manage servers, invite friends, assign access levels, and control the workspace. Secure sign-in and permission enforcement will be connected in the backend.</div></div></section>
 </main>
 </div>
 <div class="modalback hidden" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Add resource</h2><p>This creates a local preview item only. It will not deploy a real server.</p><label class="field">Resource name<input id="resourceName" maxlength="48" placeholder="My Minecraft server"></label><label class="field">Resource type<select id="resourceType"><option value="game">Minecraft server</option><option value="vps">Cloud VPS</option></select></label><div class="modalfoot"><button class="btn secondary" id="cancelModal">Cancel</button><button class="btn" id="saveResource">Add preview</button></div></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script>
-const pages={overview:'Overview',minecraft:'Game servers',cloud:'Cloud VPS',billing:'Billing',account:'Account'};
+const pages={overview:'Overview',minecraft:'Game servers',cloud:'Cloud VPS',account:'Account'};
 function showPage(page){Object.keys(pages).forEach(k=>document.getElementById(k+'Page').classList.toggle('hidden',k!==page));document.getElementById('pageTitle').textContent=pages[page];document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 let toastTimer;function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),3200)}
