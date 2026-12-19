@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Nexora Host — Game & Cloud Hosting</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#263248;--muted:#93a1b7;--text:#f4f7fb;--blue:#6d8cff;--cyan:#55d6e8;--green:#45d49a;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1d2b54 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.side{width:245px;padding:26px 16px;border-right:1px solid var(--line);background:#0b1120;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px;font-weight:800;font-size:19px;letter-spacing:.4px}.mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#07101c;font-weight:900}.navlabel{color:#64748b;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:15px 12px 8px}.nav button{display:flex;gap:12px;align-items:center;width:100%;border:0;color:#aab6c9;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;margin:3px 0}.nav button.active,.nav button:hover{background:#1a2740;color:white}.nav .ico{width:20px;text-align:center}.sidefoot{margin:38px 5px 0;padding:14px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:12px}.main{flex:1;min-width:0;padding:27px clamp(18px,4vw,48px) 55px;max-width:1500px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.h1{font-size:clamp(26px,4vw,36px);margin:5px 0 0;letter-spacing:-1.2px}.user{display:flex;align-items:center;gap:10px;color:#c7d2e2;font-size:13px}.avatar{width:36px;height:36px;border-radius:50%;background:#263b68;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel,.server{background:linear-gradient(145deg,#141f32,#101827);border:1px solid var(--line);border-radius:16px}.stat{padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin:8px 0 2px}.stat span{font-size:11px;color:var(--cyan)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:32px 0 14px}.sectionhead h2{font-size:19px;margin:0}.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(120deg,#6684ff,#4c6de8);color:white;font-weight:750;box-shadow:0 7px 22px #4968e533}.btn.secondary{background:#1a2942;border:1px solid #33435f;box-shadow:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.server{padding:19px}.serverhead{display:flex;justify-content:space-between;align-items:center}.server h3{margin:0;font-size:16px}.pill{font-size:11px;padding:4px 9px;border-radius:30px;color:var(--green);background:#12352f}.pill.off{color:#ffbf75;background:#382a1b}.meta{color:var(--muted);font-size:12px;margin:6px 0 17px}.meter{height:6px;background:#263248;border-radius:8px;overflow:hidden;margin:7px 0 14px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:8px}.usage{display:flex;justify-content:space-between;font-size:12px;color:#b5c0d1}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1}.panel{padding:20px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #34445d;border-radius:12px}.notice{border:1px solid #3c4661;background:#151f32;color:#bdc9dc;padding:13px 15px;border-radius:12px;margin-top:22px;font-size:12px}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#030712c9;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(460px,100%);background:#111c2d;border:1px solid #34445d;border-radius:17px;padding:23px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:13px}.field{display:block;margin:15px 0;color:#c7d2e2;font-size:13px}.field input,.field select{display:block;width:100%;margin-top:6px;padding:11px;background:#0b1322;color:white;border:1px solid #34445d;border-radius:9px}.modalfoot{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}.toast{position:fixed;right:20px;bottom:20px;background:#172a3a;border:1px solid #3c6270;padding:13px 17px;border-radius:11px;z-index:8;max-width:340px}.mobile{display:none}
+@media(max-width:850px){.side{width:200px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.shell{display:block}.side{width:100%;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 10px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:8px 10px;font-size:12px}.main{padding:20px 15px 40px}.cards{grid-template-columns:1fr}.top{align-items:flex-start}.user{font-size:0}.user .avatar{font-size:13px}.grid{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="mark">N</div>NEXORA HOST</div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-page="overview"><span class="ico">◫</span> Overview</button>
+  <button data-page="minecraft"><span class="ico">▦</span> Game servers</button>
+  <button data-page="cloud"><span class="ico">▣</span> Cloud VPS</button>
+  <button data-page="billing"><span class="ico">◈</span> Billing</button>
+  <button data-page="account"><span class="ico">⚙</span> Account</button>
+ </nav>
+ <div class="sidefoot">Nexora Host 2.0<br><span>Control panel preview</span></div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">Control center</div><h1 class="h1" id="pageTitle">Overview</h1></div><div class="user"><span>Workspace preview</span><div class="avatar">N</div></div></header>
+ <section id="overviewPage">
+  <div class="grid">
+   <div class="stat"><small>Game servers</small><strong id="gameCount">1</strong><span>Demo resource</span></div>
+   <div class="stat"><small>Cloud instances</small><strong id="vpsCount">1</strong><span>Demo resource</span></div>
+   <div class="stat"><small>Account status</small><strong>Preview</strong><span>Backend not connected</span></div>
+   <div class="stat"><small>Platform</small><strong>2.0</strong><span>Nexora Host</span></div>
+  </div>
+  <div class="sectionhead"><h2>Your resources</h2><button class="btn" id="newResource">＋ Add resource</button></div>
+  <div class="cards" id="resourceCards">
+   <article class="server"><div class="serverhead"><h3>Survival Minecraft</h3><span class="pill off">Demo</span></div><div class="meta">Minecraft Java · Example server</div><div class="usage"><span>Memory</span><b>2 GB / 4 GB</b></div><div class="meter"><i style="width:50%"></i></div><div class="usage"><span>Storage</span><b>8 GB / 20 GB</b></div><div class="meter"><i style="width:40%"></i></div><div class="actions"><button class="btn secondary" data-toast="Server controls need a connected hosting backend.">Manage</button><button class="btn secondary" data-toast="Console is a placeholder until a server node is connected.">Console</button></div></article>
+   <article class="server"><div class="serverhead"><h3>Ubuntu Cloud VM</h3><span class="pill off">Demo</span></div><div class="meta">Ubuntu · Example VPS</div><div class="usage"><span>vCPU</span><b>2 cores</b></div><div class="meter"><i style="width:50%"></i></div><div class="usage"><span>Memory</span><b>4 GB</b></div><div class="meter"><i style="width:65%"></i></div><div class="actions"><button class="btn secondary" data-toast="VPS controls need a connected virtualization provider.">Manage</button><button class="btn secondary" data-toast="Terminal access is not enabled in this frontend preview.">Terminal</button></div></article>
+  </div>
+  <div class="notice">This is the first frontend scaffold. The sample resources are illustrative only; no servers have been created, billed, or provisioned.</div>
+ </section>
+ <section id="minecraftPage" class="hidden"><div class="sectionhead"><h2>Minecraft hosting</h2><button class="btn" id="newGame">＋ Create game server</button></div><div class="panel"><div class="empty">No live game-server connection yet.<br>Connect a server panel and node API to provision and manage Minecraft instances.</div></div></section>
+ <section id="cloudPage" class="hidden"><div class="sectionhead"><h2>Cloud VPS</h2><button class="btn" id="newVps">＋ Create VPS</button></div><div class="panel"><div class="empty">No virtualization provider connected.<br>A hypervisor or cloud provider API is required before VPS instances can be created.</div></div></section>
+ <section id="billingPage" class="hidden"><div class="sectionhead"><h2>Billing</h2></div><div class="panel"><div class="empty">Billing is not connected yet. No payments or invoices are being processed.</div></div></section>
+ <section id="accountPage" class="hidden"><div class="sectionhead"><h2>Account settings</h2></div><div class="panel"><p>Authentication, profile settings, roles and security will be added with the backend.</p></div></section>
+</main>
+</div>
+<div class="modalback hidden" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Add resource</h2><p>This creates a local preview item only. It will not deploy a real server.</p><label class="field">Resource name<input id="resourceName" maxlength="48" placeholder="My Minecraft server"></label><label class="field">Resource type<select id="resourceType"><option value="game">Minecraft server</option><option value="vps">Cloud VPS</option></select></label><div class="modalfoot"><button class="btn secondary" id="cancelModal">Cancel</button><button class="btn" id="saveResource">Add preview</button></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const pages={overview:'Overview',minecraft:'Game servers',cloud:'Cloud VPS',billing:'Billing',account:'Account'};
+function showPage(page){Object.keys(pages).forEach(k=>document.getElementById(k+'Page').classList.toggle('hidden',k!==page));document.getElementById('pageTitle').textContent=pages[page];document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+let toastTimer;function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),3200)}
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+const back=document.getElementById('modalBack');function openModal(type){document.getElementById('resourceType').value=type||'game';document.getElementById('resourceName').value='';back.classList.remove('hidden');document.getElementById('resourceName').focus()}
+function closeModal(){back.classList.add('hidden')}
+document.getElementById('newResource').onclick=()=>openModal('game');document.getElementById('newGame').onclick=()=>openModal('game');document.getElementById('newVps').onclick=()=>openModal('vps');document.getElementById('cancelModal').onclick=closeModal;back.addEventListener('click',e=>{if(e.target===back)closeModal()});
+document.getElementById('saveResource').onclick=()=>{const name=document.getElementById('resourceName').value.trim();if(!name){toast('Enter a resource name first.');return}const type=document.getElementById('resourceType').value;const card=document.createElement('article');card.className='server';const head=document.createElement('div');head.className='serverhead';const h=document.createElement('h3');h.textContent=name;const pill=document.createElement('span');pill.className='pill off';pill.textContent='Demo';head.append(h,pill);const meta=document.createElement('div');meta.className='meta';meta.textContent=type==='game'?'Minecraft Java · Local preview':'Cloud VPS · Local preview';const note=document.createElement('p');note.className='meta';note.textContent='Preview only — not provisioned';card.append(head,meta,note);document.getElementById('resourceCards').append(card);document.getElementById(type==='game'?'gameCount':'vpsCount').textContent=Number(document.getElementById(type==='game'?'gameCount':'vpsCount').textContent)+1;closeModal();showPage('overview');toast('Preview resource added. No real server was created.')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
