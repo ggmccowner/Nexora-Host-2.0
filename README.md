@@ -14,7 +14,7 @@ Private game-hosting control panel for one Owner and invited friends. No public 
 1. In Supabase, open **SQL Editor** and run the complete contents of `supabase/schema.sql`.
 2. In Supabase Authentication, enable Email/password. Set the site URL and redirect URLs to the deployed Nexora Host URL. Create the Owner account yourself, then set the exact email in `OWNER_EMAIL`.
 3. On the backend host, copy `backend/.env.example` to `backend/.env`. Set `SUPABASE_SERVICE_ROLE_KEY` privately. Never put this key in `index.html`, GitHub, or a public environment variable.
-4. Configure the Pterodactyl Application API values: panel URL, application API key, Owner's Pterodactyl user ID, nest, egg, location, and allocation. The Pterodactyl API key must have only the required application permissions.
+4. Configure the Pterodactyl API values: panel URL, application API key, client API key, Owner's Pterodactyl user ID, nest, egg, location, and allocation. The Pterodactyl API key must have only the required application permissions.
 5. Run the API from the `backend` directory with `npm install` then `npm start`. Expose it over HTTPS and set `FRONTEND_ORIGIN` to the dashboard origin.
 6. Serve `index.html` over HTTPS (for example, GitHub Pages or your own web host). The frontend calls the same-origin `/api` path. If frontend and API are on separate hosts, configure a reverse proxy from `/api` to the API host; do not place provider keys in frontend code.
 
