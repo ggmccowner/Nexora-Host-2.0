@@ -15,6 +15,10 @@
 <div id="createModal" class="auth hidden" style="position:fixed;z-index:10;top:8%;left:50%;transform:translateX(-50%);width:min(440px,94vw);margin:0"><h2>Create Minecraft server</h2><p class="muted">Requires configured Pterodactyl credentials and an available allocation.</p><label class="field">Server name<input id="newName" maxlength="60" placeholder="Survival"></label><label class="field">Memory (MB)<input id="newMemory" type="number" min="512" max="65536" value="4096"></label><label class="field">Disk (MB)<input id="newDisk" type="number" min="2048" max="200000" value="20480"></label><div class="actions"><button class="btn secondary" id="cancelCreate">Cancel</button><button class="btn" id="confirmCreate">Provision server</button></div></div>
 <div id="inviteModal" class="auth hidden" style="position:fixed;z-index:10;top:6%;left:50%;transform:translateX(-50%);width:min(560px,96vw);margin:0;max-height:88vh;overflow:auto"><h2>Invite friend & assign access</h2><label class="field">Friend's email<input id="friendEmail" type="email" placeholder="friend@example.com"></label><label class="field">Server<select id="friendServer"></select></label><h3>Permissions</h3><div id="permissionChoices" class="permgrid"></div><div class="actions"><button class="btn secondary" id="cancelInvite">Cancel</button><button class="btn" id="sendInvite">Send invitation</button></div></div>
 <script>
+window.addEventListener('error',function(e){var m=document.getElementById('authMessage');if(m)m.textContent='JavaScript error: '+(e.message||'Unknown error')+' (line '+(e.lineno||'?')+')';});
+window.addEventListener('unhandledrejection',function(e){var m=document.getElementById('authMessage');if(m)m.textContent='JavaScript promise error: '+(e.reason&&e.reason.message||String(e.reason)||'Unknown error');});
+</script>
+<script>
 const SUPABASE_URL='https://gxkemjbqzrjalepgrvos.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_j5oCjloKAFi2MYkZMODUHQ_SXoqptby';
 const supabase=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
@@ -47,4 +51,36 @@ $('loginBtn').onclick=async()=>{const btn=$('loginBtn'),msg=$('authMessage');msg
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();session=null;$('app').classList.add('hidden');$('authView').classList.remove('hidden')};
 async function boot(){try{await load();$('authView').classList.add('hidden');$('app').classList.remove('hidden');page('overview')}catch(e){$('authMessage').textContent=e.message;toast(e.message);$('app').classList.add('hidden');$('authView').classList.remove('hidden')}}
 if(!supabase){$('authMessage').textContent='Login service could not load. Check your internet connection and refresh this page.'}else{(async()=>{try{const {data}=await supabase.auth.getSession();session=data.session;if(session)await boot();else $('authView').classList.remove('hidden');supabase.auth.onAuthStateChange((_event,s)=>{session=s;if(!s){$('app').classList.add('hidden');$('authView').classList.remove('hidden')}})}catch(e){$('authMessage').textContent=e?.message||'Could not initialize login. Please refresh.'}})()}
-</script></body></html>
+</script>
+<script>
+(function(){
+ const btn=document.getElementById('loginBtn'), msg=document.getElementById('authMessage');
+ if(!btn||!msg)return;
+ async function doLogin(){
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  msg.textContent='';
+  if(!email||!password){msg.textContent='Email aur password dono enter karo.';return;}
+  if(!window.supabase||typeof window.supabase.createClient!=='function'){msg.textContent='Supabase login library load nahi hui. Internet check karke page refresh karo.';return;}
+  btn.disabled=true;btn.textContent='Signing in…';
+  try{
+   const client=window.supabase.createClient('https://gxkemjbqzrjalepgrvos.supabase.co','sb_publishable_j5oCjloKAFi2MYkZMODUHQ_SXoqptby');
+   const result=await client.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+   if(!result.data||!result.data.session)throw new Error('Login session nahi mila.');
+   const check=await fetch('/api/me',{headers:{Authorization:'Bearer '+result.data.session.access_token}});
+   const body=await check.json().catch(()=>({}));
+   if(!check.ok)throw new Error(body.error||'Backend login check failed ('+check.status+').');
+   try{
+    session=result.data.session;
+    if(typeof boot==='function'){await boot();return;}
+   }catch(inner){if(inner&&inner.message)throw inner;}
+   msg.textContent='Login successful, lekin dashboard JavaScript initialize nahi hui. Error: dashboard boot function missing.';
+  }catch(e){msg.textContent=e&&e.message?e.message:'Sign in failed. Try again.';}
+  finally{btn.disabled=false;btn.textContent='Sign in';}
+ }
+ btn.onclick=doLogin;
+ document.getElementById('password').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+})();
+</script>
+</body></html>
