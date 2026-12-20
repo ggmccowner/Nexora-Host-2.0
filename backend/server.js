@@ -15,7 +15,7 @@ const db = createClient(process.env.SUPABASE_URL || 'https://invalid.local', pro
 const app = express();
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 app.disable('x-powered-by');
-app.use(helmet({ crossOriginResourcePolicy:{policy:'cross-origin'} }));
+app.use(helmet({ contentSecurityPolicy:false, crossOriginResourcePolicy:{policy:'cross-origin'} }));
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN ? process.env.FRONTEND_ORIGIN.split(',').map(x=>x.trim()) : true, credentials:false }));
 app.use(express.json({limit:'1mb'}));
 app.use('/api',rateLimit({windowMs:60_000,limit:90,standardHeaders:true,legacyHeaders:false}));
