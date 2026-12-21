@@ -1,7 +1,7 @@
 x-panel-environment: &panel-environment
   APP_URL: "${PANEL_APP_URL:-http://localhost:8080}"
   APP_TIMEZONE: "Asia/Kolkata"
-  APP_SERVICE_AUTHOR: "nexora-host"
+  APP_SERVICE_AUTHOR: "noreply@nexora.local"
   APP_ENV: "production"
   APP_DEBUG: "false"
   APP_ENVIRONMENT_ONLY: "true"
